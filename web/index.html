@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="LeadRescue AI helps businesses capture, score and recover leads with consent-aware follow-up drafts, pipeline workflows and appointment requests.">
+<meta name="theme-color" content="#111a2d"><title>LeadRescue AI — Never lose a good lead</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css">
+<script defer src="./app.js"></script></head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+ <a class="brand" href="#overview"><span class="brand-symbol"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 8h26v17H20l-8 8v-8H7z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="m14 17 5 4 8-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><span class="brand-copy"><strong>leadrescue<span>AI</span></strong><small>BY NEXTGEN TECH SOLUTIONS</small></span></a>
+ <div class="workspace-switch"><span class="workspace-avatar">N</span><span><b>Northstar Services</b><small>Fictional demo workspace</small></span><span>⌄</span></div>
+ <div class="nav-title">COMMAND CENTER</div>
+ <nav aria-label="Main navigation">
+  <button class="nav active" data-view="overview"><span class="nav-icon">▦</span> Overview</button>
+  <button class="nav" data-view="leads"><span class="nav-icon">♧</span> Lead inbox <span class="nav-count" id="nav-leads">0</span></button>
+  <button class="nav" data-view="pipeline"><span class="nav-icon">▥</span> CRM pipeline</button>
+  <button class="nav" data-view="followups"><span class="nav-icon">◷</span> Follow-up queue <span class="nav-count" id="nav-tasks">0</span></button>
+  <button class="nav" data-view="appointments"><span class="nav-icon">▤</span> Appointments</button>
+  <button class="nav" data-view="activity"><span class="nav-icon">⌁</span> Audit activity</button>
+ </nav>
+ <div class="nav-title nav-title-spaced">GENERAL</div>
+ <nav aria-label="Settings"><button class="nav" data-view="settings"><span class="nav-icon">⚙</span> Integrations & settings</button></nav>
+ <div class="sidebar-spacer"></div>
+ <div class="side-callout"><div class="side-spark">✦</div><strong>Turn inquiries into opportunity.</strong><p>Never lose track of a hot lead. Keep outreach thoughtful, permission-based and accountable.</p><span class="side-label">CONSENT-FIRST WORKFLOWS</span></div>
+ <div class="sidebar-foot"><span class="profile-avatar">NG</span><span><strong>NextGen Tech Solutions</strong><small>LeadRescue local reference v0.1</small></span></div>
+</aside>
+<div class="content">
+<header class="topbar"><div class="breadcrumb"><span>Workspace</span><span class="slash">/</span><strong id="breadcrumb">Overview</strong></div><div class="top-actions"><span class="connection" id="connection"><i></i> CONNECTING</span><button class="btn btn-primary" data-action="capture"><span>＋</span> Capture new lead</button></div></header>
+<main>
+<section id="view-overview" class="view active">
+ <div class="hero"><div class="hero-main"><div class="eyebrow">✦ REVENUE RECOVERY WORKSPACE</div><h1>Every lead deserves<br><em>a better follow-up.</em></h1><p>Capture every inquiry, identify your strongest opportunities and organize the next conversation. One clear view from first contact to closed deal.</p><div class="hero-actions"><button class="btn btn-white" data-action="capture">＋ Add a lead</button><button class="btn btn-hero-outline" data-view="pipeline">Explore pipeline ↗</button></div><div class="hero-fine">◈ &nbsp; Explainable lead scores &nbsp; · &nbsp; Human-approved outreach</div></div>
+ <div class="hero-art" aria-hidden="true"><div class="orbit circle-one"></div><div class="orbit circle-two"></div><div class="orbit circle-three"></div><div class="shield"><span>✦</span><strong>LEAD<br>RESCUE</strong><small>INTELLIGENCE HUB</small></div><div class="floating-invoice"><span class="floating-icon">↗</span><span><strong>New hot lead</strong><small>Qualified · 87 pts</small></span><i>✓</i></div><div class="floating-check"><span>✧</span> Follow-up ready for review</div></div></div>
+ <div class="notice"><span class="notice-i">i</span><p><strong>Transparent demo.</strong> Sample leads and conversion data are fictional. The local backend supports actual private lead records, but SMS/email sending, calendar booking and external CRM integrations are <strong>not connected</strong>. Follow-ups are drafts, never messages sent.</p><span class="notice-tag">LOCAL / SAMPLE</span></div>
+ <div class="section-heading"><div><h2>Your pipeline, at a glance</h2><p>Track new opportunities, high-priority leads and outstanding work.</p></div><span class="updated-tag" id="overview-live">LOCAL WORKSPACE</span></div>
+ <div class="metrics">
+  <article class="metric"><div class="metric-head"><span>Leads captured</span><span class="metric-icon purple">♧</span></div><strong id="metric-total">0</strong><div class="metric-foot"><span class="pill neutral">All sources</span><span>Deduplicated</span></div></article>
+  <article class="metric"><div class="metric-head"><span>Hot opportunities</span><span class="metric-icon orange">✦</span></div><strong id="metric-hot">0</strong><div class="metric-foot"><span class="pill warn">Priority: High</span><span>Explainable scoring</span></div></article>
+  <article class="metric"><div class="metric-head"><span>Follow-up drafts</span><span class="metric-icon blue">◷</span></div><strong id="metric-followups">0</strong><div class="metric-foot"><span class="pill neutral">Human review</span><span>None sent</span></div></article>
+  <article class="metric"><div class="metric-head"><span>Appointment requests</span><span class="metric-icon mint">▤</span></div><strong id="metric-bookings">0</strong><div class="metric-foot"><span class="pill positive">Unconfirmed</span><span>No calendar sync</span></div></article>
+ </div>
+ <div class="overview-grid">
+  <article class="panel"><div class="panel-head"><div><h3>Priority lead inbox</h3><p>Most promising inquiries, scored with clear rules</p></div><button class="text-link" data-view="leads">View inbox ↗</button></div><div id="priority-leads"></div></article>
+  <article class="panel"><div class="panel-head"><div><h3>Pipeline health</h3><p>See where conversations stand today</p></div><span class="mini-badge">6 STAGES</span></div><div id="stage-bars" class="stage-bars"></div><div class="chart-foot">Stages reflect manual CRM updates, not confirmed external conversions.</div></article>
+ </div>
+ <div class="bottom-grid">
+  <article class="panel"><div class="panel-head"><div><h3>Recover without the chaos</h3><p>Clear actions that respect consent and customer choice</p></div><span class="mini-badge">WORKFLOWS</span></div>
+   <div class="workflow-step"><span class="step-icon lavender">◈</span><div><strong>Capture & qualify</strong><p>Score inquiry urgency, budget and requested service</p></div><span class="step-state">RULE BASED</span></div><div class="vertical-line"></div>
+   <div class="workflow-step"><span class="step-icon blue">◷</span><div><strong>Prepare follow-ups</strong><p>Only with documented email or SMS permission</p></div><span class="step-state">DRAFT ONLY</span></div><div class="vertical-line"></div>
+   <div class="workflow-step"><span class="step-icon mint">✓</span><div><strong>Track every next step</strong><p>Manage CRM stages and appointment requests</p></div><span class="step-state">AUDITABLE</span></div>
+   <button class="panel-cta" data-view="followups">View follow-up queue <span>↗</span></button>
+  </article>
+  <article class="panel"><div class="panel-head"><div><h3>Quick actions</h3><p>Explore the lead rescue process</p></div></div>
+   <button class="quick-action" data-action="capture"><span class="quick-icon purple">＋</span><span><b>Capture a new inquiry</b><small>Add one lead, with explicit consent options</small></span><i>↗</i></button>
+   <button class="quick-action" data-view="pipeline"><span class="quick-icon mint">▥</span><span><b>Manage your pipeline</b><small>Move leads across six CRM stages</small></span><i>↗</i></button>
+   <button class="quick-action" data-view="followups"><span class="quick-icon orange">◷</span><span><b>Review follow-up drafts</b><small>Preview messages before human follow-up</small></span><i>↗</i></button>
+  </article>
+ </div><footer>Made by <strong>NextGen Tech Solutions</strong> <span>·</span> <a href="https://github.com/rajachanna/AI-Lead-Recovery-Qualification-CRM-Automation" target="_blank" rel="noopener noreferrer">GitHub source ↗</a> <span>·</span> <a href="https://t.me/Mukhtiarali_99" target="_blank" rel="noopener noreferrer">Telegram @Mukhtiarali_99</a></footer>
+</section>
+
+<section id="view-leads" class="view"><div class="page-title"><div><span class="eyebrow dark">YOUR SALES INBOX</span><h1>Every inquiry. One place.</h1><p>Filter your lead list, inspect qualification reasons and move each opportunity forward.</p></div><button class="btn btn-primary" data-action="capture">＋ Capture lead</button></div>
+ <div class="panel table-panel"><div class="table-toolbar"><div><h3>Lead database <span class="count-chip" id="leads-count">0</span></h3><p>Deduplicated, locally indexed records</p></div><div class="filters"><input id="lead-search" type="search" aria-label="Search leads" placeholder="Search names, services, email…"><select id="lead-priority" aria-label="Priority filter"><option value="all">All priorities</option><option value="hot">Hot</option><option value="warm">Warm</option><option value="cold">Cold</option></select></div></div><div class="table-scroll"><table><thead><tr><th>CONTACT</th><th>SERVICE</th><th>SOURCE</th><th>PRIORITY</th><th>STAGE</th><th>ACTION</th></tr></thead><tbody id="lead-rows"></tbody></table></div></div>
+</section>
+
+<section id="view-pipeline" class="view"><div class="page-title"><div><span class="eyebrow dark">CRM OPERATIONS</span><h1>From interest to opportunity.</h1><p>Simple pipeline stages with transparent drag-free stage management.</p></div><span class="mini-badge">MANUAL WORKFLOW</span></div><div id="kanban" class="kanban"></div></section>
+
+<section id="view-followups" class="view"><div class="page-title"><div><span class="eyebrow dark">NEVER MISS THE NEXT STEP</span><h1>Follow-up, thoughtfully.</h1><p>Consent-aware message drafts with review times. Nothing is sent automatically.</p></div><span class="mini-badge">0 MESSAGES SENT</span></div>
+ <div class="notice"><span class="notice-i">i</span><p>Creating a follow-up sequence schedules <strong>three local drafts</strong> (15 minutes, 1 day, 3 days). A human must review and deliver using an authorized system. "Mark complete" tracks a manual action; it does not verify delivery.</p></div>
+ <div class="panel"><div class="panel-head"><div><h3>Draft & review queue</h3><p>Scheduled, completed and canceled workflow tasks</p></div><span class="count-chip" id="tasks-count">0</span></div><div id="task-list"></div></div>
+</section>
+
+<section id="view-appointments" class="view"><div class="page-title"><div><span class="eyebrow dark">CONVERSATION SCHEDULING</span><h1>Requests, not promises.</h1><p>Record when a prospect would like to meet. Actual calendar invitations require customer integrations.</p></div></div>
+ <div class="panel table-panel"><div class="table-toolbar"><div><h3>Appointment requests</h3><p>No invitation sent and no booking confirmed externally.</p></div></div><div id="appointment-list"></div></div>
+</section>
+
+<section id="view-activity" class="view"><div class="page-title"><div><span class="eyebrow dark">TRANSPARENT AUDIT HISTORY</span><h1>Every action, documented.</h1><p>Capture, duplicate checks, stage updates, follow-up draft creation, opt-outs and appointment requests.</p></div></div><div class="panel"><div class="panel-head"><div><h3>Activity stream</h3><p>Local workflow events, not external message or CRM events</p></div></div><div id="audit-list"></div></div></section>
+
+<section id="view-settings" class="view"><div class="page-title"><div><span class="eyebrow dark">PLATFORM CAPABILITIES</span><h1>Ready for your next integration.</h1><p>Real local business logic, with clear boundaries for everything not yet connected.</p></div></div><div class="settings-grid">
+ <article class="panel integration-card"><span class="integration-icon purple">◈</span><h3>Lead qualification</h3><p>Deterministic scoring with an explanation of urgency, service, inquiry details, budget and contact completeness.</p><span class="integration-status positive">✓ Real backend implemented</span></article>
+ <article class="panel integration-card"><span class="integration-icon mint">♢</span><h3>Signed webhook intake</h3><p>HMAC-SHA256 plus timestamp anti-replay, event IDs and duplicate protection. Secret must be configured to enable intake.</p><span class="integration-status positive">✓ Implemented; off by default</span></article>
+ <article class="panel integration-card"><span class="integration-icon blue">✦</span><h3>Optional AI drafts</h3><p>OpenAI-compatible model can propose one draft when server credentials and contact consent are available. Never sends it.</p><span class="integration-status pending" id="ai-provider-status">○ Not configured</span></article>
+ <article class="panel integration-card"><span class="integration-icon orange">⌁</span><h3>WhatsApp, Twilio, HubSpot, calendars</h3><p>External integrations are future client-specific work; no live messaging, CRM writes or calendar confirmation is included.</p><span class="integration-status pending">○ Not connected</span></article>
+ </div><div class="panel settings-reset"><div><h3>Reset the fictional demonstration</h3><p>This clears sample edits in your browser only. It does not delete local server records.</p></div><button class="btn btn-danger" id="reset-demo">Reset sample data</button></div></section>
+
+</main></div></div>
+<div class="modal-backdrop" id="modal-backdrop" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-top"><div><span class="eyebrow dark" id="modal-label">LEAD WORKFLOW</span><h2 id="modal-title">Lead details</h2></div><button type="button" class="close" id="modal-close" aria-label="Close dialog">×</button></div><div id="modal-content"></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body></html>

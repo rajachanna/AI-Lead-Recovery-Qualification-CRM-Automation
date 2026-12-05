@@ -1,0 +1,19 @@
+services:
+  leadrescue:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8040:8040"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8040
+      LEADRESCUE_DB: /app/data/leads.sqlite3
+      LEADRESCUE_WEBHOOK_SECRET: ${LEADRESCUE_WEBHOOK_SECRET:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+    volumes:
+      - leadrescue_data:/app/data
+
+volumes:
+  leadrescue_data:
